@@ -8,6 +8,11 @@ describe 'Global Config Tests' do
   hosts.each do |host|
     context "on #{host}" do
       context 'set timeout' do
+        # Cloud images override GRUB_TIMEOUT in /etc/default/grub.d
+        before(:all) do
+          on(host, "sed -i '/^GRUB_TIMEOUT=/d' /etc/default/grub.d/*.cfg", accept_all_exit_codes: true)
+        end
+
         let(:manifest) do
           %(
           grub_config { 'GRUB_TIMEOUT':
@@ -27,7 +32,8 @@ describe 'Global Config Tests' do
 
         it 'has a timeout of 1' do
           on(host, %(grep 'GRUB_TIMEOUT="\\?1"\\?' /etc/default/grub))
-          on(host, %(grep 'timeout=1' /boot/grub2/grub.cfg))
+          grub_cfg = (fact_on(host, 'os.family') == 'RedHat') ? '/boot/grub2/grub.cfg' : '/boot/grub/grub.cfg'
+          on(host, %(grep 'timeout=1' #{grub_cfg}))
         end
       end
 

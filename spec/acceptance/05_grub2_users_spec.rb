@@ -5,13 +5,6 @@ require 'spec_helper_acceptance'
 test_name 'Augeasproviders Grub'
 
 describe 'GRUB2 User Tests' do
-  let(:target_files) do
-    [
-      '/etc/grub.d/02_puppet_managed_users',
-      '/etc/grub2.cfg',
-    ]
-  end
-
   let(:password_info) do
     {
       plain_password: 'really bad password',
@@ -22,6 +15,13 @@ describe 'GRUB2 User Tests' do
 
   hosts.each do |host|
     context "on #{host}" do
+      let(:target_files) do
+        [
+          '/etc/grub.d/02_puppet_managed_users',
+          (fact_on(host, 'os.family') == 'RedHat') ? '/etc/grub2.cfg' : '/boot/grub/grub.cfg',
+        ]
+      end
+
       context 'set a user on the system with a plain text password' do
         let(:manifest) do
           %(
