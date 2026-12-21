@@ -33,6 +33,7 @@ describe Puppet::Type.type(:kernel_parameter).provider(:grub2) do
     {
       'RHEL 9.2' => [{ 'family' => 'RedHat', 'name' => 'RedHat', 'release' => { 'major' => '9', 'minor' => '2' } }, false],
       'RHEL 9.3' => [{ 'family' => 'RedHat', 'name' => 'RedHat', 'release' => { 'major' => '9', 'minor' => '3' } }, true],
+      'CentOS Stream 9' => [{ 'family' => 'RedHat', 'name' => 'CentOS', 'release' => { 'major' => '9' } }, true],
       'RHEL 10' => [{ 'family' => 'RedHat', 'name' => 'RedHat', 'release' => { 'major' => '10', 'minor' => '0' } }, true],
       'Amazon Linux 2023' => [{ 'family' => 'RedHat', 'name' => 'Amazon', 'release' => { 'major' => '2023', 'minor' => '0' } }, false],
       'Fedora 42' => [{ 'family' => 'RedHat', 'name' => 'Fedora', 'release' => { 'major' => '42', 'minor' => '0' } }, false],
